@@ -252,6 +252,8 @@ namespace TaskBuddyWPF.Pages
                     DiskWearValue.Text = smart.IsAvailable ? $"{smart.PercentageUsed}%" : "N/A";
                     DiskPowerOnHoursValue.Text = smart.IsAvailable ? $"{smart.PowerOnHours} hrs" : "N/A";
                     DiskDataWrittenValue.Text = smart.IsAvailable ? $"{smart.DataUnitsWrittenBytes / 1024.0 / 1024.0 / 1024.0:F1} GB" : "N/A";
+                    foreach (var v in new FrameworkElement[] { DiskTemperatureValue, DiskWearValue, DiskPowerOnHoursValue, DiskDataWrittenValue })
+                        ((FrameworkElement)v.Parent).Visibility = smart.IsAvailable ? Visibility.Visible : Visibility.Collapsed;
                     break;
 
                 case PerformanceResource.Wifi:
@@ -406,6 +408,7 @@ namespace TaskBuddyWPF.Pages
         }
     }
 }
+
 
 
 
