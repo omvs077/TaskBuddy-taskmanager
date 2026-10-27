@@ -81,30 +81,24 @@
 
             <controls:PerformanceGraph x:Name="DetailGraph" Grid.Row="1"/>
 
-            <Grid x:Name="StatsRow" Grid.Row="2" Margin="0,16,0,0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0">
+            <WrapPanel x:Name="StatsRow" Grid.Row="2" Margin="0,16,0,0">
+                <StackPanel Width="140" Margin="0,0,16,8">
                     <TextBlock x:Name="Stat1Label" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                     <TextBlock x:Name="Stat1Value" FontSize="16" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 </StackPanel>
-                <StackPanel Grid.Column="1">
+                <StackPanel Width="140" Margin="0,0,16,8">
                     <TextBlock x:Name="Stat2Label" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                     <TextBlock x:Name="Stat2Value" FontSize="16" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 </StackPanel>
-                <StackPanel Grid.Column="2">
+                <StackPanel Width="140" Margin="0,0,16,8">
                     <TextBlock x:Name="Stat3Label" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                     <TextBlock x:Name="Stat3Value" FontSize="16" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 </StackPanel>
-                <StackPanel Grid.Column="3">
+                <StackPanel Width="140" Margin="0,0,16,8">
                     <TextBlock x:Name="Stat4Label" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                     <TextBlock x:Name="Stat4Value" FontSize="16" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 </StackPanel>
-            </Grid>
+            </WrapPanel>
         </Grid>
         <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <Grid>
@@ -269,6 +263,7 @@
     </ScrollViewer>
     </Grid>
 </Page>
+
 
 
 
