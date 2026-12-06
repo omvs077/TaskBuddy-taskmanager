@@ -6,11 +6,10 @@
       Loaded="Page_Loaded">
     <Grid VerticalAlignment="Top" Height="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
     <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-    <Grid x:Name="RootGrid" Margin="16" MinWidth="720">
+    <Grid x:Name="RootGrid" Margin="16" MinWidth="560">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="220"/>
-            <ColumnDefinition Width="*" MaxWidth="900"/>
-            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Margin="0,0,12,0">
@@ -68,9 +67,14 @@
         </ScrollViewer>
 
         <Grid Grid.Column="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="900"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*" MinHeight="160" MaxHeight="360"/>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
@@ -81,194 +85,194 @@
 
             <controls:PerformanceGraph x:Name="DetailGraph" Grid.Row="1"/>
 
-            <Grid x:Name="StatsRow" Grid.Row="2" Margin="0,16,0,0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0">
+            <WrapPanel x:Name="StatsRow" Grid.Row="2" Margin="0,16,0,0">
+                <StackPanel Width="140" Margin="0,0,16,8">
                     <TextBlock x:Name="Stat1Label" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                     <TextBlock x:Name="Stat1Value" FontSize="16" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 </StackPanel>
-                <StackPanel Grid.Column="1">
+                <StackPanel Width="140" Margin="0,0,16,8">
                     <TextBlock x:Name="Stat2Label" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                     <TextBlock x:Name="Stat2Value" FontSize="16" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 </StackPanel>
-                <StackPanel Grid.Column="2">
+                <StackPanel Width="140" Margin="0,0,16,8">
                     <TextBlock x:Name="Stat3Label" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                     <TextBlock x:Name="Stat3Value" FontSize="16" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 </StackPanel>
-                <StackPanel Grid.Column="3">
+                <StackPanel Width="140" Margin="0,0,16,8">
                     <TextBlock x:Name="Stat4Label" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                     <TextBlock x:Name="Stat4Value" FontSize="16" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 </StackPanel>
+            </WrapPanel>
+
+            <Border x:Name="InfoDivider" Grid.Row="3" Grid.ColumnSpan="2" Height="1" VerticalAlignment="Top" Background="#1AFFFFFF" Visibility="Collapsed"/>
+            <ScrollViewer x:Name="InfoScroll" Grid.Column="1" Grid.RowSpan="4" VerticalAlignment="Top" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid>
+            <WrapPanel x:Name="CpuInfoPanel" Orientation="Vertical" Margin="16,0,0,0" Width="180" Visibility="Collapsed">
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Base speed" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="CpuBaseSpeedValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Sockets" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="CpuSocketsValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Cores" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="CpuCoresValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Logical processors" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="CpuLogicalValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Virtualization" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="CpuVirtualizationValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="L1 cache" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="CpuL1Value" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="L2 cache" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="CpuL2Value" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="L3 cache" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="CpuL3Value" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+            </WrapPanel>
+    
+            <Grid x:Name="MemInfoPanel" Margin="16,0,0,0" Width="260" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel x:Name="MemColLeft" Grid.Column="0">
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="In use (Compressed)" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="MemInUseValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Available" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="MemAvailableValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Committed" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="MemCommittedValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Cached" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="MemCachedValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Paged pool" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="MemPagedPoolValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Non-paged pool" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="MemNonPagedPoolValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel x:Name="MemColRight" Grid.Column="1">
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Speed" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="MemSpeedValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Slots used" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="MemSlotsValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Form factor" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="MemFormFactorValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Hardware reserved" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="MemHardwareReservedValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+                <WrapPanel x:Name="MemInfoWrap" Grid.ColumnSpan="2"/>
             </Grid>
-        </Grid>
-        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-        <Grid>
-        <StackPanel x:Name="CpuInfoPanel" Grid.Column="2" Margin="16,0,0,0" Width="180" Visibility="Collapsed">
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Base speed" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="CpuBaseSpeedValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Sockets" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="CpuSocketsValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Cores" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="CpuCoresValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Logical processors" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="CpuLogicalValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Virtualization" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="CpuVirtualizationValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="L1 cache" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="CpuL1Value" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="L2 cache" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="CpuL2Value" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel>
-                <TextBlock Text="L3 cache" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="CpuL3Value" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-        </StackPanel>
-
-        <Grid x:Name="MemInfoPanel" Grid.Column="2" Margin="16,0,0,0" Width="260" Visibility="Collapsed">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <StackPanel Grid.Column="0">
+    
+            <WrapPanel x:Name="DiskInfoPanel" Orientation="Vertical" Margin="16,0,0,0" Width="180" Visibility="Collapsed">
                 <StackPanel Margin="0,0,0,10">
-                    <TextBlock Text="In use (Compressed)" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                    <TextBlock x:Name="MemInUseValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    <TextBlock Text="Capacity" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="DiskCapacityValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 </StackPanel>
                 <StackPanel Margin="0,0,0,10">
-                    <TextBlock Text="Available" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                    <TextBlock x:Name="MemAvailableValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    <TextBlock Text="Formatted size" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="DiskFormattedValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 </StackPanel>
                 <StackPanel Margin="0,0,0,10">
-                    <TextBlock Text="Committed" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                    <TextBlock x:Name="MemCommittedValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    <TextBlock Text="System disk" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="DiskSystemValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 </StackPanel>
                 <StackPanel Margin="0,0,0,10">
-                    <TextBlock Text="Cached" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                    <TextBlock x:Name="MemCachedValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    <TextBlock Text="Page file" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="DiskPageFileValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 </StackPanel>
                 <StackPanel Margin="0,0,0,10">
-                    <TextBlock Text="Paged pool" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                    <TextBlock x:Name="MemPagedPoolValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    <TextBlock Text="Type" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="DiskTypeValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Health" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="DiskHealthValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Temperature" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="DiskTemperatureValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Wear level (used)" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="DiskWearValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Power-on hours" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="DiskPowerOnHoursValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Total data written" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="DiskDataWrittenValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+            </WrapPanel>
+    
+            <WrapPanel x:Name="BatteryInfoPanel" Orientation="Vertical" Margin="16,0,0,0" Width="180" Visibility="Collapsed">
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Status" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="BatteryStatusValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Health" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="BatteryHealthValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Design capacity" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="BatteryDesignCapacityValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Full charge capacity" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="BatteryFullCapacityValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Power mode" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="PowerModeValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 </StackPanel>
                 <StackPanel>
-                    <TextBlock Text="Non-paged pool" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                    <TextBlock x:Name="MemNonPagedPoolValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    <TextBlock Text="Battery saver" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="BatterySaverValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 </StackPanel>
-            </StackPanel>
-            <StackPanel Grid.Column="1">
-                <StackPanel Margin="0,0,0,10">
-                    <TextBlock Text="Speed" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                    <TextBlock x:Name="MemSpeedValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                </StackPanel>
-                <StackPanel Margin="0,0,0,10">
-                    <TextBlock Text="Slots used" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                    <TextBlock x:Name="MemSlotsValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                </StackPanel>
-                <StackPanel Margin="0,0,0,10">
-                    <TextBlock Text="Form factor" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                    <TextBlock x:Name="MemFormFactorValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                </StackPanel>
-                <StackPanel>
-                    <TextBlock Text="Hardware reserved" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                    <TextBlock x:Name="MemHardwareReservedValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                </StackPanel>
-            </StackPanel>
+            </WrapPanel>
+            </Grid>
+            </ScrollViewer>
         </Grid>
-
-        <StackPanel x:Name="DiskInfoPanel" Grid.Column="2" Margin="16,0,0,0" Width="180" Visibility="Collapsed">
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Capacity" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="DiskCapacityValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Formatted size" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="DiskFormattedValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="System disk" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="DiskSystemValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Page file" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="DiskPageFileValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Type" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="DiskTypeValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Health" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="DiskHealthValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Temperature" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="DiskTemperatureValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Wear level (used)" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="DiskWearValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Power-on hours" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="DiskPowerOnHoursValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Total data written" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="DiskDataWrittenValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-        </StackPanel>
-
-        <StackPanel x:Name="BatteryInfoPanel" Grid.Column="2" Margin="16,0,0,0" Width="180" Visibility="Collapsed">
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Status" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="BatteryStatusValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Health" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="BatteryHealthValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Design capacity" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="BatteryDesignCapacityValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Full charge capacity" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="BatteryFullCapacityValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel Margin="0,0,0,10">
-                <TextBlock Text="Power mode" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="PowerModeValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-            <StackPanel>
-                <TextBlock Text="Battery saver" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                <TextBlock x:Name="BatterySaverValue" FontSize="14" FontWeight="SemiBold" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            </StackPanel>
-        </StackPanel>
-        </Grid>
-        </ScrollViewer>
     </Grid>
     </ScrollViewer>
     </Grid>
 </Page>
+
+
+
 
 
 
