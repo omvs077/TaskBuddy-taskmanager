@@ -49,7 +49,7 @@ namespace TaskBuddyWPF.Pages
         public PerformancePage()
         {
             InitializeComponent();
-            SizeChanged += (s, e) => UpdatePinnedHeight();
+            SizeChanged += (s, e) => { UpdatePinnedHeight(); UpdateInfoLayout(e.NewSize.Width, e.NewSize.Height); };
 
             CpuMiniGraph.SetHeaderVisible(false);
             MemoryMiniGraph.SetHeaderVisible(false);
@@ -386,6 +386,61 @@ namespace TaskBuddyWPF.Pages
         // comment for the full explanation. Reused pattern, not rediscovered.
         private void Page_Loaded(object sender, RoutedEventArgs e) => UpdatePinnedHeight();
 
+                private bool? _narrow;
+
+        /// <summary>Places the details panel beside the graph (wide) or under the stat row (narrow) and re-flows its items.</summary>
+        private void UpdateInfoLayout(double pageWidth, double pageHeight)
+        {
+            bool narrow = pageWidth < 900;
+            RootGrid.Width = Math.Max(RootGrid.MinWidth, pageWidth - RootGrid.Margin.Left - RootGrid.Margin.Right);
+            InfoScroll.MaxHeight = narrow
+                ? Math.Clamp(pageHeight * 0.30, 96, 240)
+                : Math.Max(120, pageHeight - RootGrid.Margin.Top - RootGrid.Margin.Bottom);
+            if (_narrow == narrow) return;
+            _narrow = narrow;
+
+            Grid.SetColumn(InfoScroll, narrow ? 0 : 1);
+            Grid.SetColumnSpan(InfoScroll, narrow ? 2 : 1);
+            Grid.SetRow(InfoScroll, narrow ? 3 : 0);
+            Grid.SetRowSpan(InfoScroll, narrow ? 1 : 4);
+            InfoScroll.Margin = narrow ? new Thickness(0, 13, 0, 0) : new Thickness(0);
+            InfoDivider.Visibility = narrow ? Visibility.Visible : Visibility.Collapsed;
+
+            foreach (var p in new[] { CpuInfoPanel, DiskInfoPanel, BatteryInfoPanel })
+            {
+                p.Orientation = narrow ? System.Windows.Controls.Orientation.Horizontal : System.Windows.Controls.Orientation.Vertical;
+                p.Width = narrow ? double.NaN : 180;
+                p.Margin = narrow ? new Thickness(0) : new Thickness(16, 0, 0, 0);
+                StyleInfoItems(p.Children, narrow);
+            }
+
+            var memItems = new System.Collections.Generic.List<UIElement>();
+            foreach (UIElement m in MemColLeft.Children) memItems.Add(m);
+            foreach (UIElement m in MemColRight.Children) memItems.Add(m);
+            foreach (UIElement m in MemInfoWrap.Children) memItems.Add(m);
+            MemColLeft.Children.Clear(); MemColRight.Children.Clear(); MemInfoWrap.Children.Clear();
+            for (int i = 0; i < memItems.Count; i++)
+            {
+                if (narrow) MemInfoWrap.Children.Add(memItems[i]);
+                else (i < 6 ? MemColLeft : MemColRight).Children.Add(memItems[i]);
+            }
+            StyleInfoItems(MemInfoWrap.Children, true);
+            StyleInfoItems(MemColLeft.Children, false);
+            StyleInfoItems(MemColRight.Children, false);
+            MemInfoPanel.Width = narrow ? double.NaN : 260;
+            MemInfoPanel.Margin = narrow ? new Thickness(0) : new Thickness(16, 0, 0, 0);
+            MemInfoPanel.HorizontalAlignment = narrow ? HorizontalAlignment.Stretch : HorizontalAlignment.Left;
+        }
+
+        /// <summary>Narrow: fixed 140px slots on the same 156px pitch as the stat row. Wide: natural width, vertical rhythm.</summary>
+        private static void StyleInfoItems(UIElementCollection items, bool narrow)
+        {
+            foreach (FrameworkElement c in items)
+            {
+                c.Width = narrow ? 140 : double.NaN;
+                c.Margin = narrow ? new Thickness(0, 0, 16, 8) : new Thickness(0, 0, 0, 10);
+            }
+        }
         private void UpdatePinnedHeight()
         {
             var scrollViewer = FindAncestorScrollViewer(this);
@@ -408,6 +463,9 @@ namespace TaskBuddyWPF.Pages
         }
     }
 }
+
+
+
 
 
 
